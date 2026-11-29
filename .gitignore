@@ -1,0 +1,10 @@
+# This repo backs up only the shared Claude instructions/settings for ~/Work.
+# Every project subfolder is its own git repo (or is NOT backed up anywhere).
+/*
+!/.gitignore
+!/CLAUDE.md
+!/.vscode/
+!/.claude/
+# Empty read-only placeholder files left by the Claude Code sandbox:
+/.claude/*
+!/.claude/settings.local.json

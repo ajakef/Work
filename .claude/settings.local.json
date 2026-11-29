@@ -1,6 +1,14 @@
 {
   "sandbox": {
     "enabled": true,
-    "autoAllowBashIfSandboxed": true
+    "autoAllowBashIfSandboxed": true,
+    "excludedCommands": [
+      "python3 /home/jake/Work/aspen-firmware/tools/bench.py *"
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(python3 /home/jake/Work/aspen-firmware/tools/bench.py *)"
+    ]
   }
 }
