@@ -18,7 +18,7 @@ Added 2026-12-05. Taken 2026-12-10/11. DONE 2026-12-11: merged into main in aspe
   restart on the old firmware. Firmware 1.0.3-10; staging copy goes in upper flash (not SD). Details and limits:
   aspen-firmware docs/firmware_update_over_bluetooth.md.
 - Power cut during the install TESTED 2026-12-11 (00002 on the DPS, no cable): stuck as expected, cable reload worked.
-- LEFT: app release build (main has the Bluetooth update; last release is 1.5.0+7). The BLE receive-buffer race found here
+- App release 1.6.0+8 (tag app-v1.6.0, ~/Work/aspen-plot-1.6.0.apk) made 2026-12-11. The BLE receive-buffer race found here
   (see the doc) may also cause rare Bluetooth stalls while logging.
 - Goal: the app's "Update firmware" works over Bluetooth, not just the cable.
 - Plan: the running firmware receives the new image over Bluetooth (~20-60 s at the 7-25 kB/s measured), saves it on
