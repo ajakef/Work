@@ -12,7 +12,14 @@ When a session takes a job: write the date and branch under it; when it stops, a
 ## Jobs
 
 ### Firmware upload over Bluetooth (Aspen firmware + app)
-Added 2026-12-05. Not started.
+Added 2026-12-05. Taken 2026-12-10/11 (branches `ble-update` in aspen-firmware and serial_spectrogram, unmerged).
+- PROGRESS 2026-12-11: WORKS on 00002, from the laptop (tools/ble_update.py, 181 s) and from the app on the OnePlus
+  (Check menu > Update firmware (Bluetooth), 71 s), installed in ~5 s; bad CRC, disconnects and 30-s silence all
+  restart on the old firmware. Firmware 1.0.3-10; staging copy goes in upper flash (not SD). Details and limits:
+  aspen-firmware docs/firmware_update_over_bluetooth.md.
+- LEFT: power cut during the ~5-s install not tested (00002 powered by its serial adapter; the user's call to skip);
+  user review, then merge both branches; app release build. The BLE receive-buffer race found here
+  (see the doc) may also cause rare Bluetooth stalls while logging.
 - Goal: the app's "Update firmware" works over Bluetooth, not just the cable.
 - Plan: the running firmware receives the new image over Bluetooth (~20-60 s at the 7-25 kB/s measured), saves it on
   the SD card, checks its CRC, then a small copy routine running from RAM writes it over the old firmware and restarts.
